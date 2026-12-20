@@ -36,7 +36,7 @@ dependencies {
 }
 
 application {
-    mainClass = 'se.anders_raberg.adventofcode2026.DaysMain'
+    mainClass = 'se.anders_raberg.adventofcode2019.DaysMain'
 
     applicationDistribution.from("$projectDir/inputs") {
         into "inputs"
