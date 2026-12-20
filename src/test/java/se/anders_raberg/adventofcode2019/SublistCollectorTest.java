@@ -1,13 +1,13 @@
 package se.anders_raberg.adventofcode2019;
 
-import static org.junit.Assert.assertEquals;
 
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.Test;
-
+import org.junit.jupiter.api.Test;
 import se.anders_raberg.adventofcode2019.utilities.SublistCollector;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class SublistCollectorTest {
 

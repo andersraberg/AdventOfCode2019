@@ -1,8 +1,8 @@
 package se.anders_raberg.adventofcode2019;
 
-import java.io.IOException;
+import org.junit.jupiter.api.Test;
 
-import org.junit.Test;
+import java.io.IOException;
 
 public class Runtest {
     DaysMain testee = new DaysMain();
