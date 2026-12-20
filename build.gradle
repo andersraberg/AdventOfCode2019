@@ -3,25 +3,52 @@ plugins {
     id "application"
     id "eclipse"
     id "jacoco"
-    id "org.sonarqube" version "2.7"
-//    id "com.autonomousapps.dependency-analysis"  version "0.54.0"
+    alias(libs.plugins.sonarqube)
+    alias(libs.plugins.dependencyanalysis)
 }
 
 repositories {
-    jcenter()
+    mavenCentral()
+    google()
 }
 
 jacoco {
     applyTo run
 }
 
-dependencies {
-    implementation 'com.google.guava:guava:28.1-jre'
-    testImplementation 'junit:junit:4.12'
+jacocoTestReport {
+    reports {
+        xml.required = true
+        html.required = false
+        csv.required = false
+    }
+
 }
 
-mainClassName = 'se.anders_raberg.adventofcode2019.DaysMain'
+version = providers.environmentVariable("BUILD_NUMBER").orElse("1.0-SNAPSHOT")
 
-applicationDistribution.from("$projectDir/inputs") {
-    into "inputs"
+dependencies {
+    implementation libs.guava
+    implementation libs.commonsMath
+    testImplementation libs.junitJupiterApi
+    testRuntimeOnly libs.junitJupiterEngine
+    testRuntimeOnly libs.junitPlatformLauncher
+}
+
+application {
+    mainClass = 'se.anders_raberg.adventofcode2026.DaysMain'
+
+    applicationDistribution.from("$projectDir/inputs") {
+        into "inputs"
+    }
+}
+
+test {
+	useJUnitPlatform()
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
 }

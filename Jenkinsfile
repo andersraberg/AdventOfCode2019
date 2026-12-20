@@ -1,7 +1,14 @@
 node {
+    env.GRADLE_USER_HOME = "${WORKSPACE}/.gradle"
+
     git 'https://github.com/andersraberg/AdventOfCode2019.git'
+
+    dir('../common-catalog') {
+        git 'https://github.com/andersraberg/common-catalog.git'
+    }
+
     stage('Build') {
-        sh './gradlew clean build -Pversion=$BUILD_NUMBER --profile'
+        sh './gradlew clean build -Pversion=$BUILD_NUMBER --profile --configuration-cache --build-cache'
     }
 
     stage('Run') {
@@ -19,7 +26,7 @@ node {
 
     stage('Sonar') {
         withSonarQubeEnv() {
-            sh './gradlew sonarqube -Dsonar.projectKey=AdventofCode2019 -Pversion=$BUILD_NUMBER'
+            sh './gradlew sonar -Dsonar.projectKey=AdventofCode2019 -Pversion=$BUILD_NUMBER'
         }
     }
 
